@@ -1,0 +1,61 @@
+<style>
+  .btn-search{
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+  }
+  .search-input{
+    border-radius: 25px;
+    width: 500px;
+  }
+</style>
+
+<nav class="navbar sm:navbar-expand bg-1 fg-2 border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer"></button>
+      </div>
+      <div class="drawer-body">
+
+        <div class="nav nav-pills navbar-nav">
+          <a class="nav-link" href="/listings">Explore</a>
+        </div>
+
+        <div class="navbar-nav ms-auto">
+            <form  class="d-flex" role="search" action="/listings" method="GET">
+              <input class="form-control me-2 search-input" id="searchInput" name="search" type="search" placeholder="Search destinations" aria-label="Search"/>
+                <button class="btn btn-search" id="searchBtn" type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="nav nav-pills navbar-nav ms-auto">
+          <a class="nav-link" href="/listings/new">Wanderlust your home</a>
+          <% if(!currUser){ %>
+            <a class="nav-link" href="/signup"><b>Register</b></a>
+            <a class="nav-link" href="/login"><b>Log in</b></a>
+          <% } %>
+          <% if(currUser){ %>
+            <a class="nav-link" href="/logout">Log out</a>
+          <% } %>
+        </div>
+
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+<script>
+  let searchInput = document.getElementById("searchInput");
+  let searchBtn = document.getElementById("searchBtn");
+  searchBtn.addEventListener("click", () => {
+    let searchValue = searchInput.value.trim();
+    window.location.href = `/listings?search=${encodeURIComponent(searchValue)}`;
+  });
+</script>t

@@ -1,0 +1,63 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row">
+    <div class="col-8 offset-2">
+        <h3>Create New Listing</h3>
+        <form method="POST" action="/listings" data-bs-validate novalidate enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input name="listing[title]" id="title" placeholder="Enter title" type="text" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="listing[description]" id="description" placeholder="Enter description" class="form-control" required></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label for="image" class="form-label">Upload Image</label>
+                <input name="listing[image]" id="image" type="file" class="form-control" required>
+            </div>
+
+            <div class="row">
+
+                <div class="mb-3 col-4">
+                    <label for="price" class="form-label">Price</label>
+                    <input name="listing[price]" id="price" placeholder="Enter price" type="number" min="0" class="form-control" required>
+                </div>
+
+                <div class="mb-3 col-8">
+                    <label for="country" class="form-label">Country</label>
+                    <input name="listing[country]"id="country" placeholder="Enter country" type="text" class="form-control" required>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input name="listing[location]" id="location" placeholder="Enter location" type="text" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <select name="listing[category]" id="category" class="form-select form-control" required>
+                    <option value="" selected disabled>Select Category</option>
+                    <option value="Iconic Cities">Iconic Cities</option>
+                    <option value="Mountains">Mountains</option>
+                    <option value="Castles">Castles</option>
+                    <option value="Amazing Pools">Amazing Pools</option>
+                    <option value="Camping">Camping</option>
+                    <option value="Farms">Farms</option>
+                    <option value="Arctic">Arctic</option>
+                </select>
+            </div>
+
+            <br>
+
+            <button class="btn-solid theme-primary" type="submit">Add</button>
+
+            <br>
+
+        </form>
+    </div>
+</div>
